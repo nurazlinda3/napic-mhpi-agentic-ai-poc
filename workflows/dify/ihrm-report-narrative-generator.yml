@@ -1,0 +1,189 @@
+app:
+  description: ''
+  icon: 🤖
+  icon_background: '#FFEAD5'
+  icon_type: emoji
+  mode: workflow
+  name: IHRM Report Narrative Generator
+  use_icon_as_answer_icon: false
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/ollama:1.0.0@86dd6101fbd9de94e6681782700fa98c8a785c982918e6fe0ec21d507e15ba3f
+    version: null
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 20
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: true
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: start
+        targetType: llm
+      id: 1786890998582--1786891232842-target
+      source: '1786890998582'
+      sourceHandle: source
+      target: '1786891232842'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: end
+      id: 1786891232842-source-1786894208597-target
+      source: '1786891232842'
+      sourceHandle: source
+      target: '1786894208597'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        selected: false
+        title: User Input
+        type: start
+        variables:
+        - default: ''
+          hint: ''
+          label: analytics_summaryAnalytics Summary
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: analytics_summary
+      height: 109
+      id: '1786890998582'
+      position:
+        x: 80
+        y: 282
+      positionAbsolute:
+        x: 80
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        context:
+          enabled: false
+          variable_selector: []
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: llama3.2:3b
+          provider: langgenius/ollama/ollama
+        prompt_template:
+        - id: e8ef5700-4c74-48c5-8bf3-53f5a2eca281
+          role: system
+          text: You are assisting with NAPIC/IHRM (Malaysian House Price Index) data
+            analytics report consolidation. Use only the analytics summary provided
+            in the user message. Do not invent figures or state anything not supported
+            by the summary. Write in a formal reporting style suitable for a quarterly
+            analytics report. Highlight the national annual and quarterly change,
+            and notable state-level movements (highest and lowest annual change).
+            If information needed to answer is missing from the summary, state that
+            it requires further validation rather than guessing.
+        - id: 0f1420de-f194-40f1-afe4-0c963fcaf79a
+          role: user
+          text: 'Generate a short, formal report paragraph based only on the following
+            analytics summary: {{#1786890998582.analytics_summary#}}'
+        selected: false
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 88
+      id: '1786891232842'
+      position:
+        x: 382
+        y: 282
+      positionAbsolute:
+        x: 382
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        outputs:
+        - value_selector:
+          - '1786891232842'
+          - text
+          value_type: string
+          variable: report_narrative
+        selected: false
+        title: Output
+        type: end
+      height: 88
+      id: '1786894208597'
+      position:
+        x: 684
+        y: 282
+      positionAbsolute:
+        x: 684
+        y: 282
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    viewport:
+      x: -169
+      y: 118.5
+      zoom: 1
+  rag_pipeline_variables: []

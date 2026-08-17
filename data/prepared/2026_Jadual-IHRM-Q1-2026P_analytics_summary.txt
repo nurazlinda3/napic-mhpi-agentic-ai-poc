@@ -1,0 +1,19 @@
+NAPIC Malaysian House Price Index (MHPI) - All House - 2026 Q1
+
+National (All House) MHPI annual change: 1.69% (index 235.2, average price RM507,533)
+
+Annual change by state (highest to lowest):
+- Perlis: annual change 7.19%, quarterly change 1.97%, index 243.1, average price RM265,429
+- Johor: annual change 4.28%, quarterly change 0.97%, index 312.2, average price RM487,128
+- Pulau Pinang: annual change 3.72%, quarterly change -0.79%, index 225.9, average price RM506,616
+- Kedah: annual change 3.04%, quarterly change 0.47%, index 257.2, average price RM334,333
+- Melaka: annual change 2.79%, quarterly change -0.68%, index 232.0, average price RM255,913
+- Terengganu: annual change 2.37%, quarterly change 0.75%, index 202.8, average price RM319,567
+- Kuala Lumpur: annual change 1.71%, quarterly change -1.75%, index 208.3, average price RM826,980
+- Sarawak: annual change 1.06%, quarterly change -1.48%, index 220.0, average price RM561,150
+- Selangor: annual change 1.03%, quarterly change -0.13%, index 235.2, average price RM570,467
+- Pahang: annual change 0.52%, quarterly change -0.46%, index 214.2, average price RM282,713
+- Kelantan: annual change 0.29%, quarterly change 0.79%, index 243.9, average price RM279,100
+- Perak: annual change 0.04%, quarterly change -2.36%, index 248.0, average price RM283,945
+- Negeri Sembilan: annual change -0.2%, quarterly change -0.24%, index 248.2, average price RM333,224
+- Sabah: annual change -2.35%, quarterly change -2.95%, index 203.7, average price RM522,495

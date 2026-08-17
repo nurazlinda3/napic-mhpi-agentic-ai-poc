@@ -1,0 +1,19 @@
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    container_name: napic-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_SECURE_COOKIE=false
+      - GENERIC_TIMEZONE=Asia/Kuala_Lumpur
+      - N8N_RESTRICT_FILE_ACCESS_TO=/data
+    volumes:
+      - n8n_data:/home/node/.n8n
+      # Mount the repo's data folder read-only so the "Read/Write Files from Disk"
+      # node can read the NAPIC source workbooks directly from data/raw.
+      - ../data:/data:ro
+
+volumes:
+  n8n_data:

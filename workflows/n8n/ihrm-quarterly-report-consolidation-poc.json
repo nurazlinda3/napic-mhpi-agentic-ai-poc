@@ -1,0 +1,144 @@
+{
+  "name": "IHRM Quarterly Report Consolidation PoC",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "af60b246-a606-4ff3-b013-2a59902a50a1",
+      "name": "When clicking \u2018Execute workflow\u2019"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/raw/2026_Jadual-IHRM-Q1-2026P.xlsx",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "9712270c-a658-4806-a700-239b85c576e2",
+      "name": "Read/Write Files from Disk"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "options": {
+          "headerRow": false,
+          "rawData": true,
+          "sheetName": "TABLE I"
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        384,
+        0
+      ],
+      "id": "84517d43-c060-4a0e-b1c7-52a6ee41222b",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(item => item.json.row || []);\nconst QUARTER_ORDER = { Q1: 1, Q2: 2, Q3: 3, Q4: 4 };\nfunction asNumber(v) {\n  if (typeof v === 'number') return v;\n  if (typeof v === 'string') {\n    const n = parseFloat(v.trim());\n    return isNaN(n) ? null : n;\n  }\n  return null;\n}\nconst yearRow = rows[3] || [];\nconst quarterRow = rows[4] || [];\nconst yearByIdx = {};\nlet currentYear = null;\nfor (let idx = 1; idx < yearRow.length; idx++) {\n  const v = yearRow[idx];\n  if (v !== null && v !== undefined && v !== '') currentYear = parseInt(v);\n  yearByIdx[idx] = currentYear;\n}\nconst quarterByIdx = {};\nlet maxIdx = 1;\nfor (let idx = 1; idx < quarterRow.length; idx++) {\n  let v = quarterRow[idx];\n  if (typeof v === 'string') v = v.trim();\n  if (typeof v === 'string' && v.endsWith('P') && QUARTER_ORDER[v.slice(0, -1)]) {\n    v = v.slice(0, -1);\n  }\n  if (QUARTER_ORDER[v]) {\n    quarterByIdx[idx] = v;\n    maxIdx = Math.max(maxIdx, idx);\n  }\n}\nconst records = [];\nlet started = false;\nfor (let r = 5; r < rows.length; r++) {\n  const values = rows[r] || [];\n  const state = typeof values[0] === 'string' ? values[0].trim() : values[0];\n  const probe = asNumber(values[1]);\n  const isDataRow = !!state && probe !== null;\n  if (isDataRow) {\n    started = true;\n  } else if (started) {\n    break;\n  } else {\n    continue;\n  }\n  for (let idx = 1; idx <= Math.min(maxIdx, values.length - 1); idx++) {\n    const year = yearByIdx[idx];\n    const quarter = quarterByIdx[idx];\n    const v = asNumber(values[idx]);\n    if (year == null || quarter == null || v == null) continue;\n    records.push({ year: year, quarter: quarter, state: state, index_value: Math.round(v * 100) / 100 });\n  }\n}\nconst byState = {};\nfor (const rec of records) {\n  (byState[rec.state] = byState[rec.state] || []).push(rec);\n}\nfor (const state in byState) {\n  const series = byState[state];\n  series.sort((a, b) => a.year - b.year || QUARTER_ORDER[a.quarter] - QUARTER_ORDER[b.quarter]);\n  for (let i = 0; i < series.length; i++) {\n    series[i].quarterly_change = null;\n    series[i].annual_change = null;\n    if (i >= 1) {\n      const prev = series[i - 1].index_value;\n      if (prev) series[i].quarterly_change = Math.round(((series[i].index_value - prev) / prev) * 10000) / 100;\n    }\n    if (i >= 4) {\n      const prevYear = series[i - 4].index_value;\n      if (prevYear) series[i].annual_change = Math.round(((series[i].index_value - prevYear) / prevYear) * 10000) / 100;\n    }\n  }\n}\nlet latestYear = -1;\nlet latestQuarter = null;\nfor (const rec of records) {\n  if (rec.annual_change == null) continue;\n  if (rec.year > latestYear || (rec.year === latestYear && QUARTER_ORDER[rec.quarter] > QUARTER_ORDER[latestQuarter])) {\n    latestYear = rec.year;\n    latestQuarter = rec.quarter;\n  }\n}\nconst latestRecords = records.filter(r => r.year === latestYear && r.quarter === latestQuarter && r.annual_change != null);\nconst national = latestRecords.find(r => r.state === 'Malaysia');\nconst states = latestRecords.filter(r => r.state !== 'Malaysia').sort((a, b) => b.annual_change - a.annual_change);\nlet text = 'NAPIC Malaysian House Price Index (MHPI) - All House - ' + latestYear + ' ' + latestQuarter + '\\n\\n';\nif (national) {\n  text += 'National (All House) MHPI annual change: ' + national.annual_change + '% (index ' + national.index_value + ')\\n\\n';\n}\ntext += 'Annual change by state (highest to lowest):\\n';\nfor (const r of states) {\n  text += '- ' + r.state + ': annual change ' + r.annual_change + '%, quarterly change ' + r.quarterly_change + '%, index ' + r.index_value + '\\n';\n}\nreturn [{ json: { analytics_summary: text } }];\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        608,
+        0
+      ],
+      "id": "94e38c70-b036-4ebe-82ab-8b1c37f74c9f",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal/v1/workflows/run",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer REDACTED_SEE_DIFY_API_KEY_IN_LOCAL_ENV"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"inputs\": {\n    \"analytics_summary\": {{ JSON.stringify($json.analytics_summary) }}\n  },\n  \"response_mode\": \"blocking\",\n  \"user\": \"n8n-poc\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        832,
+        0
+      ],
+      "id": "b8f090da-8d80-4737-ad7c-a69b5715980d",
+      "name": "HTTP Request"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "nodeGroups": [],
+  "id": "ov7jWCu8asaqnLi4",
+  "tags": []
+}
