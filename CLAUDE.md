@@ -16,9 +16,14 @@ what prior PoC assets existed vs. had to be rebuilt) is recorded at
 
 ## Repo layout
 
-- `data/raw/` — versioned NAPIC source files (`Jadual-IHRM-*.xlsx` = primary structured input;
-  `Laporan-IHRM-*.pdf` = reference-only narrative report, not parsed by the pipeline), each with a
-  `.meta.json` sidecar (source URL, timestamps, quarter, version).
+- `data/raw/` — versioned NAPIC source files, full 2021 Q1–2026 Q1 backfill (`Jadual-IHRM-*.xlsx` =
+  the data source, primary structured pipeline input; `Laporan-IHRM-*.pdf` = the outcome report
+  NAPIC itself publishes — reference-only, not parsed by the pipeline, but the target format/style
+  the generated `report_narrative` is meant to match), each with a `.meta.json` sidecar (source
+  URL, timestamps, quarter, version). Since each
+  Jadual-IHRM workbook is self-contained (carries its full historical series up to its own
+  quarter), the pipeline itself only needs the latest file — the full backfill exists for
+  historical trend charts / cross-checking, not because every file is required at runtime.
 - `data/prepared/` — generated `analytics_summary` output (`.json` = tidy records, `.txt` = the
   flattened text block pasted into Dify).
 - `scripts/prepare_analytics_summary.py` — reference implementation of the raw-workbook →
@@ -93,11 +98,34 @@ the LLM choice discrepancy too: the thesis PoC used `llama3.2:3b` throughout, wh
 # Regenerate analytics_summary from a raw NAPIC workbook
 python scripts/prepare_analytics_summary.py data/raw/2026_Jadual-IHRM-Q1-2026P.xlsx
 
+# Generate the full draft report (CLI) — needs Ollama running + the Dify/n8n Docker stack up
+python scripts/generate_full_report.py data/raw/2026_Jadual-IHRM-Q1-2026P.xlsx
+
+# Local upload/generate/preview/PDF-export app — same requirements as above
+pip install -r requirements.txt
+streamlit run scripts/app.py
+
 # Bring up n8n locally (Dify is self-hosted separately — see infra/README.md)
 docker compose -f infra/docker-compose.yml up -d
 ```
 
-`scripts/prepare_analytics_summary.py` needs `openpyxl` (`pip install openpyxl`).
+`pip install -r requirements.txt` covers everything the scripts and the Streamlit app need
+(`openpyxl`, `streamlit`, `reportlab`, `svglib`).
+
+## Local app (`scripts/app.py`)
+
+A Streamlit app that gives a researcher a self-service loop over the CLI pipeline: upload a
+Jadual-IHRM workbook, validate it against the expected sheet schema, auto-detect its year/quarter,
+click Generate to run the same `analytics_summary` → Dify → Ollama pipeline as the CLI (with live
+per-section progress), preview the result, and export a PDF styled after NAPIC's own Laporan-IHRM
+layout (header bars, bar/trend combo charts, inset data tables — analytical equivalence, not
+pixel-perfect reproduction; no government crest or ministry logo is reproduced anywhere, and every
+PDF page carries a visible DRAFT disclaimer).
+
+This app is local-only and researcher-facing — it depends on Ollama/Dify/n8n running on this
+machine, so it cannot be reached by an external reviewer via a link. NAPIC-reviewer-facing
+validation happens separately, through a published Claude Artifact (comments-enabled, free, no
+hosting) that gets refreshed with each new quarter's content on request.
 
 ## Data schema
 

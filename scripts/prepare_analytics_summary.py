@@ -39,6 +39,21 @@ CATEGORY_SHEETS = {
 
 QUARTER_ORDER = {"Q1": 1, "Q2": 2, "Q3": 3, "Q4": 4}
 
+REQUIRED_SHEETS = {sheet for pair in CATEGORY_SHEETS.values() for sheet in pair} | {"CHANGE"}
+
+
+def validate_workbook_schema(file):
+    """Return the required sheet names missing from the workbook (empty list = OK).
+
+    file may be a path or a file-like object (e.g. a BytesIO of an uploaded file) — callers
+    reading from an upload should validate before persisting anything to disk, and should
+    seek(0) the stream afterwards if they intend to pass it to parse_workbook() next.
+    """
+    wb = openpyxl.load_workbook(file, read_only=True)
+    missing = sorted(REQUIRED_SHEETS - set(wb.sheetnames))
+    wb.close()
+    return missing
+
 
 def _clean(value):
     if isinstance(value, str):
