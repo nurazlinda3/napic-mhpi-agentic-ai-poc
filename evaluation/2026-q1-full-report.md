@@ -38,6 +38,46 @@ frequent version of the single mislabeling found in the M4/M5 single-section run
 (`evaluation/2026-q1-run.md`), consistent with asking a 3B-parameter local model to juggle more
 numbers and a more complex sentence template at once.
 
+## Full pass against the revised Q1 workbook (2026-09-16)
+
+`data/raw/2026_Jadual-IHRM-Q1-2026P.xlsx` was replaced with a re-downloaded copy on 2026-09-16
+(see its `.meta.json`). Regenerating `analytics_summary` from the revised file and diffing every
+cited figure in `reports/2026_Q1_MHPI_Draft_Report.md` against it confirms the underlying index/
+price values are **unchanged** by the revision (no report regeneration needed on data-change
+grounds) — but a full, non-spot-check pass surfaced 3 additional mislabeling errors beyond the one
+already noted above, all in sections the earlier spot check hadn't covered in detail:
+
+- **High-Rise Unit Price Index**: "*recorded a quarterly change of 1.35%*" is presented as the
+  national figure — 1.35% is actually **Johor's** quarterly change, not the national one.
+- **Semi-Detached House Price Index**: a two-step state/national mix-up — "*national average price
+  ... RM833,797*" is actually **Pulau Pinang's** average price (the real national figure is
+  RM775,814), and "*Pulau Pinang at RM1,113,269*" is actually **Selangor's** average price (Pulau
+  Pinang's real figure is RM833,797). Kelantan's figure in the same sentence (RM321,289) is
+  correct, so this is a partial mix-up, not a wholesale one.
+- **Semi-Detached House Price Index**: **Pahang's quarterly change sign is inverted** — the
+  narrative states "-3.9%," the source data shows **+3.9%**. This is the first confirmed sign-flip
+  error found in this report (distinct from the mislabeling pattern above).
+
+**Data-point density** (every cited %, RM, and index-point figure, counted per section):
+
+| Section | % figures | Price figures | Index-point figures | Total |
+|---|---|---|---|---|
+| Overview | 10 | 0 | 1 | 11 |
+| All House Price Index by State | 8 | 5 | 1 | 14 |
+| House Price Index by Type | 8 | 0 | 0 | 8 |
+| Terraced House Price Index | 12 | 1 | 1 | 14 |
+| High-Rise Unit Price Index | 11 | 1 | 0 | 12 |
+| Semi-Detached House Price Index | 4 | 3 | 0 | 7 |
+| Detached House Price Index | 6 | 3 | 0 | 9 |
+| **Total** | **59** | **13** | **3** | **75** |
+
+Of 75 cited figures, all are traceable to real values (no fabrication) — 4 are misattributed
+(≈5%), concentrated entirely in the High-Rise and Semi-Detached sections. Overview, All House by
+State, By Type, Terraced, and Detached checked out fully correct on this pass.
+
+**Verdict: correction required.** The mislabeled/inverted figures above must be fixed before this
+report is used for anything beyond pipeline demonstration.
+
 ## Implication for the thesis writeup
 
 This is good material for Chapter 4/5: it is direct evidence that (a) prompt engineering alone can
