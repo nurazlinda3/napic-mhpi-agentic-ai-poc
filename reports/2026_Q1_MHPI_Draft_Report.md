@@ -14,7 +14,7 @@ The Malaysian House Price Index (MHPI) recorded an annual change of 1.69% for Al
 
 ![Annual change chart — All House Price Index by State](charts/all_house.svg)
 
-The National (All House) MHPI recorded a quarterly change of 1.69% and an index point of 235.2, with an average price of RM507,533. Among the states, Perlis recorded the highest quarterly change at 1.97%, followed by Kelantan at 0.79%, and Kedah at 0.47%, whilst Sabah and Negeri Sembilan recorded decreases of 2.95% and 0.24%, respectively, except for Perlis, which recorded a change of 7.19% and Pulau Pinang, which recorded a change of 3.72%. The average prices for Johor and Sarawak were RM487,128 and RM561,150, respectively, with Melaka at RM255,913 and Kuala Lumpur at RM826,980.
+The National (All House) MHPI recorded an annual change of 1.69% (quarterly change -0.63%) and an index point of 235.2, with an average price of RM507,533. Among the states, Perlis recorded the highest quarterly change at 1.97%, followed by Kelantan at 0.79%, and Kedah at 0.47%, whilst Sabah and Negeri Sembilan recorded decreases of 2.95% and 0.24%, respectively, except for Perlis, which recorded an annual change of 7.19% and Pulau Pinang, which recorded an annual change of 3.72%. The average prices for Johor and Sarawak were RM487,128 and RM561,150, respectively, with Melaka at RM255,913 and Kuala Lumpur at RM826,980.
 
 ## House Price Index by Type
 
@@ -36,7 +36,7 @@ The Terraced segment of the NAPIC Malaysian House Price Index (MHPI) recorded an
 
 ![Index point and annual change trend — High-Rise, Q2 2023–Q1 2026](charts/trend_high_rise.svg)
 
-The Malaysian House Price Index (MHPI) for High-Rise properties recorded a quarterly change of 1.35%, with the national average price increasing to RM388,363. Among the states, Johor recorded the highest quarterly change at 1.35%, followed by KL South at -2.77%, Pulau Pinang at -0.65%, and Pulau Pinang (Island) at -0.64%. Petaling and Melaka recorded quarterly changes of -1.01% and 1.32%, respectively, while Negeri Sembilan and Seberang Perai moved in the opposite direction, with changes of 0.78% and -0.84%, respectively. The states with the lowest quarterly changes were Hulu Langat at -6.97% and KL North at -4.8%.
+The Malaysian House Price Index (MHPI) for High-Rise properties recorded a national quarterly change of -2.17% (annual change 1.26%), with the national average price at RM388,363. Among the states, Johor recorded the highest quarterly change at 1.35%, followed by KL South at -2.77%, Pulau Pinang at -0.65%, and Pulau Pinang (Island) at -0.64%. Petaling and Melaka recorded quarterly changes of -1.01% and 1.32%, respectively, while Negeri Sembilan and Seberang Perai moved in the opposite direction, with changes of 0.78% and -0.84%, respectively. The states with the lowest quarterly changes were Hulu Langat at -6.97% and KL North at -4.8%.
 
 ## Semi-Detached House Price Index
 
@@ -44,7 +44,7 @@ The Malaysian House Price Index (MHPI) for High-Rise properties recorded a quart
 
 ![Index point and annual change trend — Semi-Detached, Q2 2023–Q1 2026](charts/trend_semi_detached.svg)
 
-The Semi-Detached MHPI index recorded a quarterly change of 2.55%, with Perlis leading the change at 2.99%, followed by Pulau Pinang and Kuala Lumpur. Except for Perlis, which recorded a higher quarterly change, most states moved in the opposite direction, with Perak and Pahang recording a quarterly change of -8.31% and -3.9%, respectively. The national average price for Semi-Detached units was RM833,797, with Pulau Pinang at RM1,113,269 and Kelantan at RM321,289.
+The Semi-Detached MHPI index recorded a national quarterly change of 0.24% (annual change 2.22%, index 207.0). Among the states, Negeri Sembilan recorded the highest quarterly change at 4.82%, followed by Pahang at 3.9%, Perlis at 2.99%, and Pulau Pinang at 2.55%. Perak recorded the lowest quarterly change at -8.31%. The national average price for Semi-Detached units was RM775,814, with Kuala Lumpur recording the highest average price at RM2,535,458, followed by Selangor at RM1,113,269 and Pulau Pinang at RM833,797; Kelantan recorded one of the lowest average prices at RM321,289.
 
 ## Detached House Price Index
 

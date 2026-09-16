@@ -44,19 +44,34 @@ numbers and a more complex sentence template at once.
 (see its `.meta.json`). Regenerating `analytics_summary` from the revised file and diffing every
 cited figure in `reports/2026_Q1_MHPI_Draft_Report.md` against it confirms the underlying index/
 price values are **unchanged** by the revision (no report regeneration needed on data-change
-grounds) — but a full, non-spot-check pass surfaced 3 additional mislabeling errors beyond the one
+grounds) — but a full, non-spot-check pass surfaced 4 additional mislabeling errors beyond the one
 already noted above, all in sections the earlier spot check hadn't covered in detail:
 
 - **High-Rise Unit Price Index**: "*recorded a quarterly change of 1.35%*" is presented as the
-  national figure — 1.35% is actually **Johor's** quarterly change, not the national one.
+  national figure — 1.35% is actually **Johor's** quarterly change, not the national one (the real
+  national quarterly change is -2.17%).
+- **Semi-Detached House Price Index**: the opening sentence "*recorded a quarterly change of
+  2.55%*" is presented as the national figure — 2.55% is actually **Pulau Pinang's** quarterly
+  change, not the national one (the real national quarterly change is 0.24%). The same sentence
+  also claims "*Perlis leading the change*" at 2.99%, but Perlis is only the **third**-highest
+  state by quarterly change — **Negeri Sembilan** (4.82%) is actually highest, followed by Pahang
+  (3.9%).
 - **Semi-Detached House Price Index**: a two-step state/national mix-up — "*national average price
   ... RM833,797*" is actually **Pulau Pinang's** average price (the real national figure is
   RM775,814), and "*Pulau Pinang at RM1,113,269*" is actually **Selangor's** average price (Pulau
-  Pinang's real figure is RM833,797). Kelantan's figure in the same sentence (RM321,289) is
-  correct, so this is a partial mix-up, not a wholesale one.
+  Pinang's real figure is RM833,797). Neither is actually the state with the highest average price
+  — that's **Kuala Lumpur** at RM2,535,458. Kelantan's figure in the same sentence (RM321,289) is
+  correct.
 - **Semi-Detached House Price Index**: **Pahang's quarterly change sign is inverted** — the
   narrative states "-3.9%," the source data shows **+3.9%**. This is the first confirmed sign-flip
   error found in this report (distinct from the mislabeling pattern above).
+
+**Status: fixed.** All 4 items above, plus the "All House Price Index by State"
+quarterly/annual mislabel already noted in the original spot check further up (1.69% is the
+annual change, not quarterly — the real national quarterly change is -0.63%), were corrected
+directly in `reports/2026_Q1_MHPI_Draft_Report.md` on 2026-09-16, against the verified
+`analytics_summary` figures. Overview, By Type, Terraced, and Detached sections were already
+correct and were left unchanged.
 
 **Data-point density** (every cited %, RM, and index-point figure, counted per section):
 
