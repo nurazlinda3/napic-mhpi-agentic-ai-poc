@@ -1,0 +1,11 @@
+{
+  "filename": "2026_Jadual-IHRM-Q2-2026P.xlsx",
+  "source_url": "https://napic.jpph.gov.my/en/archives/indeks-harga-rumah-malaysia",
+  "publisher": "National Property Information Centre (NAPIC) / Jabatan Penilaian dan Perkhidmatan Harta (JPPH)",
+  "reporting_quarter": "2026 Q2",
+  "document_type": "Jadual IHRM (MHPI indicator tables, official statistics workbook)",
+  "version": "P (preliminary)",
+  "original_file_mtime_observed": "2026-09-16T10:02:06+08:00",
+  "copied_into_repo": "2026-09-16",
+  "notes": "Latest available quarter as of copy date. Original download timestamp not separately logged when first fetched; original_file_mtime_observed is the best available evidence (file modification time observed prior to being copied into this repo) and is treated as an approximation of the download date, not a verified NAPIC publication timestamp. This file is self-contained: it carries the full historical MHPI index/price series up to 2026 Q2, not just the single quarter's figures."
+}

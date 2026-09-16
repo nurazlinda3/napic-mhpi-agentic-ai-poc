@@ -5,7 +5,7 @@
   "reporting_quarter": "2026 Q1",
   "document_type": "Jadual IHRM (MHPI indicator tables, official statistics workbook)",
   "version": "P (preliminary)",
-  "original_file_mtime_observed": "2026-07-06T14:19:00+08:00",
-  "copied_into_repo": "2026-08-16",
-  "notes": "Original download timestamp not separately logged when first fetched; original_file_mtime_observed is the best available evidence (file modification time observed prior to being copied into this repo) and is treated as an approximation of the download date, not a verified NAPIC publication timestamp. This file is self-contained: it carries the full historical MHPI index/price series (2019/2009+ onward depending on table) up to 2026 Q1, not just the single quarter's figures."
+  "original_file_mtime_observed": "2026-09-16T10:02:09+08:00",
+  "copied_into_repo": "2026-09-16",
+  "notes": "Supersedes the earlier 2026-07-06 copy of this same quarter — NAPIC revises preliminary ('P') figures between releases, so this re-downloaded copy is the more current preliminary figure set for 2026 Q1. Original download timestamp not separately logged when first fetched; original_file_mtime_observed is the best available evidence (file modification time observed prior to being copied into this repo) and is treated as an approximation of the download date, not a verified NAPIC publication timestamp. This file is self-contained: it carries the full historical MHPI index/price series (2019/2009+ onward depending on table) up to 2026 Q1, not just the single quarter's figures."
 }

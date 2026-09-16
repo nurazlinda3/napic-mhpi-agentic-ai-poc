@@ -1,0 +1,11 @@
+{
+  "filename": "2026_Laporan-IHRM-H1-2026P.pdf",
+  "source_url": "https://napic.jpph.gov.my/en/archives/indeks-harga-rumah-malaysia",
+  "publisher": "National Property Information Centre (NAPIC) / Jabatan Penilaian dan Perkhidmatan Harta (JPPH)",
+  "reporting_quarter": "2026 H1 (Q1-Q2 combined)",
+  "document_type": "Laporan IHRM (MHPI narrative report, official publication) — reference-only, not parsed by the pipeline",
+  "version": "P (preliminary)",
+  "original_file_mtime_observed": "2026-09-16T10:01:59+08:00",
+  "copied_into_repo": "2026-09-16",
+  "notes": "Renamed from the source filename '2026_Laporan-IHRM-Q1-Q2 2026P.pdf' to the canonical H1-2026P form for naming consistency with the rest of data/raw. Unlike prior years (which had separate Q2 and Q4 Laporan releases), NAPIC issued 2026's first Laporan as one combined H1 (Q1+Q2) report rather than a single-quarter release — confirmed by the user. Reference-only for report structure/style, never authoritative for current-quarter figures (those come from the Jadual-IHRM workbook via analytics_summary)."
+}
